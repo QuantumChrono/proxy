@@ -1,0 +1,13 @@
+# Date: 2026-10-31 | Session: W01D1 | Time spent: 120 min
+- What I did: Ran the arrival checks. ESP32 x2 COM port: pass. Buck: pass, tuned. Calipers: pass. PT333-3C: pass. LED: pass. Magnet: likely diametric. Creep test: skipped. Servos (visually): pass. docs/vision.md: updated. Print: not done; already have a phone tripod.
+- Why: Robu's 15-day return window closes on 2026-11-10. A dead part found in W3 can't be returned.
+- Measurements:
+  - Adapter output: 12.48 V.
+  - Buck output: factory 6.88 V, tuned to 5.75 V.
+  - Caliper zero repeatability: ±0.01 mm over 10 closes.
+  - PT333-3C: 0.00 V in the dark, up to 3.34 V close to the flashlight. At a fixed angle and distance the reading is steady (1.78, 2.6, 2.78, 3.24, etc. V). It changes with light angle and distance, as expected.
+  - Magnet: 4 x 2 mm, stands on its edge, so likely diametric. Confirm with the AS5600 test.
+  - Meter DC check: two 1.5 V batteries in series read 3.27 V, one reads 1.63 V.
+  - Meter AC check: stabiliser IN 231 to 232 V, OUT 209 to 210 V. Meter at the socket 242 to 243 V. AC range unverified, so I can't say which is right.
+- Surprises / Mistakes: The phototransistor reading depends on light angle and distance, so it looks unstable until the light is held still. The red lead of my multimeter came loose and I opened it and soldered it back.
+- Next: Derive the PWM duty arithmetic on paper, then the first servo sweep.
