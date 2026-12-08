@@ -17,4 +17,12 @@
 - Why: To own the low-level motor interface and see timer quantization.
 - Measurements: Duty = us x 16383 / 20000. Calculated: 1000 us = 819, 1500 us = 1229, 2000 us = 1638 counts (1 count = 1.22 us). Measured limits: the horn moves from 414 us (413 never responds) to 2573 us (2574 intermittent with delay, 2575 never). Span 2159 us, about 200 degrees by eye, about 0.093 deg/us, centre near 1494 us. Sweep clamp set to 550 to 2450 us.
 - Surprises / Mistakes: I typed 850 and 2150 first and it did nothing because my own 900 to 2100 clamp blocked them. The real travel is much wider than the 90 degrees I expected.
+- Commit: 3821ef5
 - Next step: Compute tendon travel, spool radius (using about 170 degrees) and torque on paper.
+
+# Date: 2026-12-07 | Session: W01D3 | Time spent: 90 min
+- What I did: Derived tendon travel, spool radius, joint torque and fingertip force on paper. Drew my hand with a string path. Wrote an interrupt timestamp sketch. Tested GPIO interrupt monotonic timing on ESP32.
+- Why: To set mechanical limits before CAD, and to learn the timing tool for later latency tests.
+- Measurements / Data: s = 23.6 mm (3 joints x 5 mm x 90 deg); r_s = 7.9 mm (170 deg working angle); tau_j = 0.11 N-m; F_tip = 2.2 N, an upper bound that uses assumed r_j = 5 mm, 50 mm lever and 1.8 kg-cm placeholder torque. Test A, one brief touch (G27 and - rail): 52 falling edges in about 28.3 ms (contact bounce). Largest gap inside the burst 7.0 ms. Gaps of 2 to 5 us are near the resolution limit. Test B (G26 100 Hz PWM into G27): 10000 us on every line.
+- What I learned: One touch of two wires looks like many touches to the ESP32, because metal contacts bounce at a microscopic level. The ESP32's clock repeats a 10 ms gap to the nearest microsecond. I had no guess before the tests, so nothing surprised me. Next time I'll write a guess first.
+- Next step: Create Onshape CAD model of calibration protractor (arc of at least 220 degrees).
