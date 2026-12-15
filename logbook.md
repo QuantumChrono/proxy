@@ -10,6 +10,7 @@
   - Meter DC check: two 1.5 V batteries in series read 3.27 V, one reads 1.63 V.
   - Meter AC check: stabiliser IN 231 to 232 V, OUT 209 to 210 V. Meter at the socket 242 to 243 V. AC range unverified, so I can't say which is right.
 - Surprises / Mistakes: The phototransistor reading depends on light angle and distance, so it looks unstable until the light is held still. The red lead of my multimeter came loose and I opened it and soldered it back.
+- Commit: ddabe7f
 - Next: Derive the PWM duty arithmetic on paper, then the first servo sweep.
 
 # Date: 2026-12-05 | Session: W01D2 | Time spent: 123 min
@@ -25,4 +26,27 @@
 - Why: To set mechanical limits before CAD, and to learn the timing tool for later latency tests.
 - Measurements / Data: s = 23.6 mm (3 joints x 5 mm x 90 deg); r_s = 7.9 mm (170 deg working angle); tau_j = 0.11 N-m; F_tip = 2.2 N, an upper bound that uses assumed r_j = 5 mm, 50 mm lever and 1.8 kg-cm placeholder torque. Test A, one brief touch (G27 and - rail): 52 falling edges in about 28.3 ms (contact bounce). Largest gap inside the burst 7.0 ms. Gaps of 2 to 5 us are near the resolution limit. Test B (G26 100 Hz PWM into G27): 10000 us on every line.
 - What I learned: One touch of two wires looks like many touches to the ESP32, because metal contacts bounce at a microscopic level. The ESP32's clock repeats a 10 ms gap to the nearest microsecond. I had no guess before the tests, so nothing surprised me. Next time I'll write a guess first.
+- Commit: a1209d5
 - Next step: Create Onshape CAD model of calibration protractor (arc of at least 220 degrees).
+
+# Date: 2026-12-14 | Session: W01D4 (work spread over several days) | Time spent: >400 min
+
+- **What I did:** Designed the protractor in Onshape with named variables. Printed four versions and settled on a flat single-piece one. Filled the ticks with correction fluid.
+- **Why:** To read the servo's angle from photos in EXP-000.
+- **Measurements:**
+  - Centre hole: 4.74 +/- 0.06 mm.
+  - Hole edge to rim: 77.52 +/- 0.10 mm (designed: 77.6 mm).
+  - Thin part: 2.32 +/- 0.05 mm (designed: 2.2 mm).
+  - Hub: 3.04 to 3.05 mm (designed: 3.0 mm).
+  - Weight: 12 g.
+  - Print time: 1.2 h.
+  - Ticks: 45.
+  - Slip test: no slipping, and the dot returned to the same place after moving.
+  - First solid version: about 35 g and 57 min.
+- **Surprises / Mistakes:**
+  1. Outer/Inner walls over supports gave stringy edges and a tight hole.
+  2. The two-piece version with 1 mm pins would not assemble.
+  3. Printing flat as one piece fixed both.
+  4. I printed solid without asking whether I needed to.
+  5. The ticks and the hole radius are not linked to R_arc, so changing R_arc leaves them behind. Left for W3.
+- **Next step:** EXP-000, the servo sweep with photos.
