@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-___",
+  "utc_timestamp": "",
+  "firmware_git_sha": "",
+  "host_git_sha": "",
+  "ambient_c": null,
+  "servo_case_c": null,
+  "servo_unit_id": "",
+  "tendon_cycle_count": null,
+  "encoder_calibration_date": "",
+  "sample_rate_hz": 200,
+  "operator": "",
+  "lighting": "",
+  "protocol_version": ""
+}
