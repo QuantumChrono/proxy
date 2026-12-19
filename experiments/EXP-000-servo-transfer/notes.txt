@@ -1,0 +1,5 @@
+- Pass 1 discarded: ran out of storage at photo 65, phone moved slightly. Photos deleted to free storage.
+- Pass 2 used: 121 photos, first and last at 1500 us, 119 sweep photos.
+- Step 120 (cycle 3, down, 550 us) not photographed, because the sketch goes home right after it prints.
+- Reference photos: start 0 deg, end 0 deg. Overlay shows no shift, only an exposure change.
+- Photos are stored rotated 90 deg clockwise (phone orientation). Files not edited.

@@ -49,4 +49,12 @@
   3. Printing flat as one piece fixed both.
   4. I printed solid without asking whether I needed to.
   5. The ticks and the hole radius are not linked to R_arc, so changing R_arc leaves them behind. Left for W3.
+- **Commit**: 5ab2e16   
 - **Next step:** EXP-000, the servo sweep with photos.
+
+# Date: 2026-12-18 | Session: W01D5 | Time spent: >240 min
+- **What I did:** Ran EXP-000. Pass 2 is the data: 119 sweep photos plus 2 reference photos at 1500 us. Pulse 550 to 2450 us in 100 us steps, 3 cycles up and down. Wrote hypothesis.md and committed it before the run.
+- **Why:** To measure the servo's real angle against pulse width, in both directions, before any tendon is added.
+- **Measurements / Data:** Raw data is in raw_data.csv (angles not read yet), photos are 237 MB. Start and end reference photos both read 0 deg, overlay shows only an exposure change. Supply 5.8 ± 0.05 V with rare drops to 5.70 to 5.73 V. Ambient 25 C (AC display). Camera about 40 cm above the plate. Guess before the run: 0.107 deg/us, +53.5 deg at 1000 us, -53.5 deg at 2000 us, about +-101.65 deg at the ends.
+- **Surprises / Mistakes:** Pass 1 failed. Storage ran out at photo 65 and the phone moved a little, and I deleted its photos. Step 120 (cycle 3, down, 550 us) can not be photographed because the sketch goes home as soon as it prints. Tripod did not drift in a 10 s test.
+- **Next step:** Read the angles from the photos, write analysis.py, and decide what to do with the photo storage.
