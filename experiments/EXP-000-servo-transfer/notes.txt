@@ -3,3 +3,8 @@
 - Step 120 (cycle 3, down, 550 us) not photographed, because the sketch goes home right after it prints.
 - Reference photos: start 0 deg, end 0 deg. Overlay shows no shift, only an exposure change.
 - Photos are stored rotated 90 deg clockwise (phone orientation). Files not edited.
+- Photos backed up at Google Drive (not in git, ignored).
+- Angles read blind: sheet shows photo name only, no pulse or direction. Nearest 1 deg, or 0.5 when exactly between two readings.
+- Re-read of 10 random photos (same day): 9 identical, 1 differed by 0.5 deg.
+- Edge check at 420 and 2570 us not done, rig was moved after the run.
+- Unit 1 case opened on 2026-12-19, after EXP-000.

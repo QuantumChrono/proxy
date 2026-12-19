@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-000",
   "utc_timestamp": "2026-12-18T22:59Z",
-  "firmware_git_sha": "<from rev-parse>",
+  "firmware_git_sha": "b25fbbc",
   "host_git_sha": null,
   "ambient_c": 25,
   "servo_case_c": null,
